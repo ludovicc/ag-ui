@@ -4,6 +4,7 @@ import { LibSQLStore } from "@mastra/libsql";
 
 import { agenticChatAgent } from "./agents/agentic-chat";
 import { toolBasedGenerativeUIAgent } from "./agents/tool-based-generative-ui";
+import { basicWorkflow } from "./workflows/basic-workflow";
 
 export const mastra = new Mastra({
   server: {
@@ -11,6 +12,7 @@ export const mastra = new Mastra({
     host: "0.0.0.0",
   },
   agents: { agentic_chat: agenticChatAgent, tool_based_generative_ui: toolBasedGenerativeUIAgent },
+  workflows: { basic: basicWorkflow },
   storage: new LibSQLStore({
     // stores telemetry, evals, ... into memory storage, if it needs to persist, change to file:../mastra.db
     url: ":memory:",

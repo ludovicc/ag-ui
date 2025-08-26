@@ -211,6 +211,8 @@ export function getLocalAgent({
   }) as AbstractAgent;
 }
 
+export * from "./workflow-utils";
+
 export interface GetNetworkOptions {
   mastra: Mastra;
   networkId: string;
